@@ -14,8 +14,8 @@ The work followed: map → AGENTS.md → characterization tests → reproduce in
 |---|---|---|---:|
 | 1 | Invoice totals and GST differed from checkout | Use checkout HSN slabs and capped pre-tax discounts in invoice calculations | 5 |
 | 2 | Order date sorting/filtering and string Khata settlements were incorrect | Normalize dates for sorting/filtering; coerce and validate settlement amounts | 12 |
-| 3 | Last sellable unit was blocked and cancelled orders did not restore stock | Allow exact sellable quantity; restore order stock exactly once on cancellation | 7 |
-| **Total** |  |  | **24** |
+| 3 | Last sellable unit was blocked and cancelled orders did not restore stock | Allow exact sellable quantity; restore order stock exactly once on cancellation | 10 |
+| **Total** |  |  | **27** |
 
 ## Run locally
 
@@ -27,7 +27,7 @@ node server.js
 The app listens on port 3000 by default; set `PORT` to override it. Run the tests separately:
 
 ```sh
-node --test
+npm test
 ```
 
 ## Known follow-ups
