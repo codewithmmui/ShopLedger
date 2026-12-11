@@ -4,6 +4,7 @@
 <defs>
   <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
   <marker id="flowArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+  <linearGradient id="ticket23" x1="0" x2="1"><stop offset="50%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#fef3c7"/></linearGradient>
   <style>
     text{font-family:Arial,Helvetica,sans-serif;fill:#172033;font-size:14px}
     .title{font-size:24px;font-weight:700}.subtitle{font-size:13px;fill:#475569}
@@ -13,6 +14,10 @@
     .route{fill:#f8fafc;stroke:#64748b;stroke-width:1.4;rx:8}
     .lib{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.2;rx:8}
     .focus{fill:#fff1f2;stroke:#e11d48;stroke-width:2.5;rx:8}
+    .ticket1{fill:#fff1f2;stroke:#e11d48;stroke-width:2.5;rx:8}
+    .ticket2{fill:#dbeafe;stroke:#2563eb;stroke-width:2.5;rx:8}
+    .ticket3{fill:#fef3c7;stroke:#d97706;stroke-width:2.5;rx:8}
+    .ticket23{fill:url(#ticket23);stroke:#7c3aed;stroke-width:2.5;rx:8}
     .store{fill:#f0fdf4;stroke:#16a34a;stroke-width:2;rx:10}
     .line{fill:none;stroke:#64748b;stroke-width:1.5;marker-end:url(#arrow)}
     .flow{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#flowArrow)}
@@ -59,7 +64,7 @@
 <rect x="280" y="340" width="235" height="79" class="route"/>
 <circle cx="296" cy="353" r="13" class="num"/><text x="296" y="358" class="numtxt">2</text>
 <text x="316" y="361" class="head">routes/orders.js</text><text x="296" y="385">resolve product IDs + qty</text><text x="296" y="405" class="small">check stock, coupon, Khata</text>
-<rect x="558" y="340" width="245" height="79" class="focus"/>
+<rect x="558" y="340" width="245" height="79" class="lib"/>
 <circle cx="574" cy="353" r="13" class="num"/><text x="574" y="358" class="numtxt">3</text>
 <text x="594" y="361" class="head">lib/pricing.js</text><text x="574" y="385">subtotal · discount · GST</text><text x="574" y="405" class="small">per-line HSN rate / tax split</text>
 <rect x="846" y="340" width="320" height="79" class="lib"/>
@@ -76,24 +81,23 @@
 <!-- Libraries -->
 <rect x="32" y="580" width="1134" height="160" class="box"/>
 <text x="50" y="606" class="head">lib/ · verified modules and principal role</text>
-<rect x="50" y="620" width="152" height="47" class="lib"/><text x="64" y="641" class="head">pricing.js</text><text x="64" y="659" class="small">computeTotals</text>
-<rect x="214" y="620" width="132" height="47" class="lib"/><text x="228" y="641" class="head">tax.js</text><text x="228" y="659" class="small">HSN rates / split</text>
-<rect x="358" y="620" width="145" height="47" class="lib"/><text x="372" y="641" class="head">coupons.js</text><text x="372" y="659" class="small">validate / discount</text>
-<rect x="515" y="620" width="145" height="47" class="lib"/><text x="529" y="641" class="head">inventory.js</text><text x="529" y="659" class="small">stock checks</text>
-<rect x="672" y="620" width="135" height="47" class="lib"/><text x="686" y="641" class="head">orders.js</text><text x="686" y="659" class="small">add / cancel / list</text>
-<rect x="819" y="620" width="133" height="47" class="lib"/><text x="833" y="641" class="head">ledger.js</text><text x="833" y="659" class="small">Khata balances</text>
-<rect x="964" y="620" width="181" height="47" class="focus"/><text x="978" y="641" class="head">invoice.js</text><text x="978" y="659" class="small">computeInvoiceFigures / render</text>
-<text x="50" y="700" class="small">Also present: dates.js (date helpers) · reports.js (dashboard + GST reconciliation) · store.js (JSON read/write + audit)</text>
-<text x="50" y="724" class="small">server.js invokes invoice.render for GET /orders/:id/invoice; reports.js invokes invoice.computeInvoiceFigures for reconciliation.</text>
+<rect x="50" y="615" width="204" height="45" class="lib"/><text x="62" y="635" class="head">pricing.js</text><text x="62" y="653" class="small">checkout totals</text>
+<rect x="269" y="615" width="204" height="45" class="lib"/><text x="281" y="635" class="head">tax.js</text><text x="281" y="653" class="small">HSN rates / split</text>
+<rect x="488" y="615" width="204" height="45" class="lib"/><text x="500" y="635" class="head">coupons.js</text><text x="500" y="653" class="small">coupon discounts</text>
+<rect x="707" y="615" width="204" height="45" class="ticket3"/><text x="719" y="635" class="head">inventory.js · T3</text><text x="719" y="653" class="small">stock checks / release</text>
+<rect x="926" y="615" width="204" height="45" class="ticket23"/><text x="938" y="635" class="head">orders.js · T2 / T3</text><text x="938" y="653" class="small">list / add / cancel</text>
+<rect x="50" y="668" width="204" height="45" class="ticket2"/><text x="62" y="688" class="head">dates.js · T2</text><text x="62" y="706" class="small">date helpers</text>
+<rect x="269" y="668" width="204" height="45" class="ticket2"/><text x="281" y="688" class="head">ledger.js · T2</text><text x="281" y="706" class="small">Khata balances</text>
+<rect x="488" y="668" width="204" height="45" class="ticket1"/><text x="500" y="688" class="head">invoice.js · T1</text><text x="500" y="706" class="small">invoice figures / render</text>
+<rect x="707" y="668" width="204" height="45" class="lib"/><text x="719" y="688" class="head">reports.js</text><text x="719" y="706" class="small">reports / GST summary</text>
+<rect x="926" y="668" width="204" height="45" class="lib"/><text x="938" y="688" class="head">store.js</text><text x="938" y="706" class="small">JSON / audit log</text>
+<text x="50" y="730" class="tiny">server.js calls invoice.render; reports.js uses invoice.computeInvoiceFigures.</text>
 
 <!-- relationships and legend -->
 <path d="M643 580 V545" class="flowdash"/>
 <path d="M1055 580 V548 H1005 V426" class="line"/>
-<rect x="870" y="282" width="296" height="34" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6" rx="7"/>
-<text x="884" y="304" class="small">Focus: checkout pricing vs printable invoice</text>
-<rect x="32" y="756" width="18" height="18" class="focus"/><text x="58" y="770" class="small">Ticket focus</text>
-<rect x="174" y="756" width="18" height="18" class="route"/><text x="200" y="770" class="small">Router / application module</text>
-<path d="M416 765 H461" class="flow"/><text x="470" y="770" class="small">Order path</text>
-<path d="M571 765 H616" class="line"/><text x="625" y="770" class="small">Module / data relationship</text>
-<rect x="860" y="756" width="18" height="18" class="store"/><text x="886" y="770" class="small">Persistent JSON data</text>
+<rect x="32" y="756" width="18" height="18" class="ticket1"/><text x="58" y="770" class="small">Ticket 1 · invoice</text>
+<rect x="225" y="756" width="18" height="18" class="ticket2"/><text x="251" y="770" class="small">Ticket 2 · orders / dates / ledger</text>
+<rect x="565" y="756" width="18" height="18" class="ticket3"/><text x="591" y="770" class="small">Ticket 3 · inventory / cancel</text>
+<path d="M875 765 H920" class="flow"/><text x="929" y="770" class="small">Order path</text>
 </svg>

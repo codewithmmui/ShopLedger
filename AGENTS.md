@@ -1,29 +1,28 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Project Structure
 
-This is a small Node.js/Express application. `server.js` creates the HTTP app and mounts the routers in `routes/`. Put endpoint handlers in `routes/` and reusable business logic in `lib/` (pricing, tax, coupons, inventory, orders, ledger, invoices, reports, dates, and storage). `config.js` holds shop, tax, coupon, and inventory settings. The browser interface is in `public/` (`index.html`, `js/app.js`, `css/style.css`). `data/db.json` is the local JSON store. `docs/` contains project documentation. No test directory is present.
+`server.js` starts the Express app; `routes/` contains API handlers, `lib/` contains business logic, and `public/` contains the browser UI. `config.js` holds shop settings. `data/db.json` is the local JSON store. Tests live in `test/`; architecture documentation is in `docs/`.
 
-## Build, Test, and Development Commands
+## Development
 
-- `npm install` installs dependencies declared in `package.json`.
-- `npm start` runs `node server.js`; the default port is 3000 and can be changed with `PORT`.
-- `npm test` is currently a placeholder that exits with “Error: no test specified”; no test suite or build command is configured.
+- `npm install` installs the declared dependencies.
+- `npm start` runs the app on port 3000 by default; set `PORT` to change it.
+- `npm test` runs the Node built-in test suite.
 
-Do not use production data for local experiments. The application writes changes directly to `data/db.json`.
+## Testing
 
-## Coding Style & Naming Conventions
+Run `npm test`. Add characterization tests before changing behavior, and add a failing regression test before each fix. Keep tests deterministic and use in-memory data where practical.
 
-Follow the existing CommonJS JavaScript style: two-space indentation, single quotes, semicolons, and `var` declarations. Use lower camel case for functions and variables, and descriptive lower-case filenames such as `pricing.js` or `orders.js`. Keep route handlers thin and place shared rules in `lib/`. There is no formatter or linter configured; match surrounding code and keep changes focused.
+## Allowed Files
 
-## Testing Guidelines
+- Ticket 1: `lib/invoice.js`.
+- Ticket 2: `lib/orders.js` (list only), `lib/dates.js`, `lib/ledger.js`.
+- Ticket 3: `lib/inventory.js`, `lib/orders.js` (cancel only).
+- Tests belong in `test/`.
 
-There is no configured test framework, coverage target, or test naming convention. For changes, manually review affected routes and UI flows, including invalid inputs and failure cases. Verify pricing and invoice calculations together when touching tax, coupons, or order totals. Do not claim `npm test` validates changes until a real test suite replaces the placeholder.
+Never edit `data/db.json` or add dependencies without explicit task authorization.
 
-## Commit & Pull Request Guidelines
+## Style and Safety
 
-Git history is not available in this checkout, so no established commit convention could be confirmed. Use a concise imperative subject, for example `Validate coupon minimums`. Pull requests should explain behavior changes, list manual checks performed, link related work when available, and include screenshots for visible UI changes.
-
-## Security & Configuration Tips
-
-Keep credentials and deployment-specific secrets out of source control. Review `config.js` before deployment: it currently contains an admin key and shop-specific values. Treat `data/db.json` as mutable business data; back it up before manual edits and avoid concurrent writers.
+Use the existing CommonJS style, two-space indentation, single quotes, and semicolons. Keep route handlers thin and shared rules in `lib/`. Treat `data/db.json` as business data; use a copy for experiments. Review `config.js` before deployment because it contains shop-specific settings and an admin key.

@@ -1,13 +1,17 @@
 # ShopLedger Workshop Report
 
-This report summarizes the Codex workshop changes delivered to the ShopLedger fork for the GfG × OpenAI Codex workshop. The work mapped the application, added contributor guidance and an architecture diagram, then addressed three documented defects with characterization and regression tests.
+Fork of JayanGupta/ShopLedger for the GfG × OpenAI Codex workshop.
 
-Ticket 1 aligned printable invoice calculations with checkout: invoices now use each product’s HSN GST slab and apply the configured coupon discount, including its cap, before tax. Five tests cover the recorded order examples and checkout parity.
+ShopLedger is a Node.js and Express point-of-sale app for inventory, Khata accounts, GST invoicing, and order history.
 
-Ticket 2 corrected order history sorting and date filtering by normalizing stored and picker dates to sortable keys. Khata settlements now convert string amounts to numbers, reject invalid or nonpositive values, and use rounded amounts consistently. Twelve tests cover date behavior and ledger balances, including malformed amounts and existing string totals.
+Approach: map the app, write contributor guidance, characterize behavior, reproduce issues in a temporary copy, add failing regression tests, apply minimal fixes, and review. Each ticket followed characterization → failing regression test → smallest fix → full test run, all done within a single commit per ticket.
 
-Ticket 3 allows purchasing exactly the remaining sellable stock, rejects requests above availability (including duplicate product lines), and restores cancelled order quantities through the inventory release helper exactly once. Seven tests check quantities, stock, and reserved units.
+Ticket 1 aligned invoice calculations with checkout using each item's HSN GST slab and coupon discount cap before tax. Five tests cover example orders and checkout parity.
 
-The full Node test suite passes all 24 tests. Reproduction and HTTP verification ran against a temporary project copy; no new dependencies were added. The original `data/db.json` checksum remained unchanged, and no package lock or dependency directory was added to the fork.
+Ticket 2 fixed order history date sorting and filtering. Khata settlements coerce strings, reject invalid or nonpositive values, and use one rounded amount consistently. Twelve tests cover dates, malformed amounts, and balances.
 
-Known follow-ups include strict calendar-date validation, zero-quantity validation at the inventory boundary, replacing the hardcoded `/admin/export` key, adding locking or safer persistence for JSON writes, and reviewing the older Express and body-parser versions.
+Ticket 3 permits sales up to available stock and restores cancelled quantities once. Ten tests cover in-memory behavior and real DRY-001, SPC-001, and pending order #1007 fixtures read from the JSON store.
+
+`npm test` passes all 27 tests. Reproduction and HTTP verification used a temporary copy. `data/db.json` remains unchanged; no dependencies or lock file were added.
+
+Follow-ups: validate impossible dates, reject zero quantity at the inventory boundary, replace the hardcoded `/admin/export` key, protect synchronous JSON writes with locking or safer persistence, and update older Express and body-parser versions.

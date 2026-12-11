@@ -2,11 +2,21 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const inventory = require('../lib/inventory');
 const orders = require('../lib/orders');
 
 function product(overrides) {
   return Object.assign({ id: 1, sku: 'SKU-1', name: 'Rice', hsn: '1006', price: 100, stock: 1, reserved: 0 }, overrides);
+}
+
+function readDbCopy() {
+  return JSON.parse(fs.readFileSync(path.join(__dirname, '../data/db.json'), 'utf8'));
+}
+
+function productBySku(db, sku) {
+  return db.products.find((entry) => entry.sku === sku);
 }
 
 test('inventory.check allows buying the last sellable unit', () => {
@@ -87,4 +97,46 @@ test('cancelling a pending order restores stock exactly once', () => {
   const secondCancel = orders.cancel(db, 42, 'repeat cancellation');
   assert.equal(secondCancel.ok, false);
   assert.deepEqual({ stock: p.stock, reserved: p.reserved }, { stock: 5, reserved: 2 });
+});
+
+test('real DRY-001 fixture sells exactly its one unreserved unit', () => {
+  const db = readDbCopy();
+  const dry = productBySku(db, 'DRY-001');
+
+  assert.equal(dry.stock, 1);
+  assert.equal(dry.reserved, 0);
+  assert.equal(inventory.check(db.products, [{ id: dry.id, qty: 1 }]).ok, true);
+  assert.equal(inventory.check(db.products, [{ id: dry.id, qty: 2 }]).ok, false);
+});
+
+test('real SPC-001 fixture sells only its remaining unreserved unit', () => {
+  const db = readDbCopy();
+  const spice = productBySku(db, 'SPC-001');
+
+  assert.equal(spice.stock, 4);
+  assert.equal(spice.reserved, 3);
+  assert.equal(inventory.check(db.products, [{ id: spice.id, qty: 1 }]).ok, true);
+  assert.equal(inventory.check(db.products, [{ id: spice.id, qty: 2 }]).ok, false);
+});
+
+test('real pending order #1007 cancels and restores stock exactly once', () => {
+  const db = readDbCopy();
+  const order = db.orders.find((entry) => entry.id === 1007);
+  const before = Object.fromEntries(order.items.map((item) => {
+    const p = productBySku(db, item.sku);
+    return [p.id, p.stock];
+  }));
+
+  assert.equal(order.status, 'pending');
+  const cancelled = orders.cancel(db, 1007, 'test fixture cancellation');
+  assert.equal(cancelled.ok, true);
+  assert.equal(order.status, 'cancelled');
+  for (const item of order.items) {
+    const p = productBySku(db, item.sku);
+    assert.equal(p.stock, before[p.id] + item.qty);
+  }
+
+  const afterFirstCancel = order.items.map((item) => productBySku(db, item.sku).stock);
+  assert.equal(orders.cancel(db, 1007, 'repeat fixture cancellation').ok, false);
+  assert.deepEqual(order.items.map((item) => productBySku(db, item.sku).stock), afterFirstCancel);
 });
